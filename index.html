@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Date with Ruby ♥</title>
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Pretendard';
+}
+
+body{
+background:#FBFEE9;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+.card{
+background:white;
+width:420px;
+padding:40px;
+border-radius:24px;
+box-shadow:0 12px 40px rgba(0,0,0,.08);
+text-align:center;
+position:relative;
+}
+
+.cat{
+width:140px;
+height:140px;
+object-fit:cover;
+border-radius:20px;
+margin-bottom:24px;
+}
+
+h1{
+font-size:30px;
+font-weight:900;
+color:#000;
+line-height:1.4;
+margin-bottom:32px;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+gap:20px;
+}
+
+button{
+border:none;
+padding:14px 34px;
+border-radius:999px;
+font-size:18px;
+font-weight:700;
+cursor:pointer;
+transition:.2s;
+}
+
+#yes{
+background:#ff8db6;
+color:white;
+}
+
+#yes:hover{
+transform:scale(1.05);
+}
+
+#no{
+background:#c99cff;
+color:white;
+position:fixed;
+}
+
+.popup{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.25);
+justify-content:center;
+align-items:center;
+}
+
+.popup-box{
+background:white;
+padding:40px;
+border-radius:24px;
+text-align:center;
+width:320px;
+}
+
+.popup h2{
+font-size:34px;
+margin-bottom:12px;
+}
+
+.popup p{
+font-size:24px;
+font-weight:700;
+}
+
+.close{
+margin-top:20px;
+background:#ff8db6;
+color:white;
+}
+
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<img src="cat.jpg" class="cat">
+
+<h1>
+Will you go on a date<br>
+with Ruby? ♥
+</h1>
+
+<div class="buttons">
+<button id="yes">YES ♥</button>
+</div>
+
+</div>
+
+<button id="no">NO!</button>
+
+<div class="popup" id="popup">
+<div class="popup-box">
+<h2>Thank you ♥</h2>
+<p>I lov3 you ♥</p>
+
+<button class="close"
+onclick="document.getElementById('popup').style.display='none'">
+See you soon 💌
+</button>
+</div>
+</div>
+
+<script>
+
+const noBtn=document.getElementById('no');
+
+function moveButton(){
+
+const btnWidth=noBtn.offsetWidth;
+const btnHeight=noBtn.offsetHeight;
+
+const x=Math.random()*(window.innerWidth-btnWidth);
+const y=Math.random()*(window.innerHeight-btnHeight);
+
+noBtn.style.left=x+'px';
+noBtn.style.top=y+'px';
+}
+
+moveButton();
+
+document.addEventListener('mousemove',(e)=>{
+
+const rect=noBtn.getBoundingClientRect();
+
+const centerX=rect.left+rect.width/2;
+const centerY=rect.top+rect.height/2;
+
+const dx=e.clientX-centerX;
+const dy=e.clientY-centerY;
+
+const distance=Math.sqrt(dx*dx+dy*dy);
+
+if(distance<120){
+moveButton();
+}
+});
+
+document.addEventListener('touchstart',()=>{
+moveButton();
+});
+
+document.getElementById('yes').addEventListener('click',()=>{
+document.getElementById('popup').style.display='flex';
+});
+
+</script>
+
+</body>
+</html>
